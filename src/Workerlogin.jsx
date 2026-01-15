@@ -1,39 +1,34 @@
 import React from 'react'
+import { Button, Card, CardBody, CardImg, Col, Form, FormControl, FormLabel,Row } from 'react-bootstrap'
 
 export default function Workerlogin() {
   return (
     <div className='vh-100 d-flex justify-content-center align-items-center'>
-      <div className='card p-3 border-light'>
-        <div className='row'>
-            <div className='col-6'>
-        <div className='mb-3 text-center'>
-            <h1>Login</h1>
-        </div>
-        <div className="mb-3">
-  <label for="Phone" className="form-label">Phone Number</label>
- <input type="tel" className="form-control" id="Phone" placeholder="Phone Number" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required />
-</div>
-        <div className="mb-3">
-  <label for="password" className="form-label">Password</label>
- <input type="password" className="form-control" id="password" placeholder="Password"  required />
-</div>
-<div className='mb-3 text-center'>
-    <button>Login IN</button>
-</div>
-<div className='text-center'>
+      <Card style={{ width: "80%", maxWidth: "900px" }}>
+        <Row>
+          <Col md={6}>
+          <CardBody>
+            <h3 className="text-center mb-4">USER LOGIN</h3>
+            <Form>
+              <FormLabel>Phone Number</FormLabel>
+              <FormControl type='tel' placeholder='Phone Number' required name='phonenumber'></FormControl>
+              <FormLabel>Password</FormLabel>
+              <FormControl type='password' placeholder='********' required name='password'></FormControl>
+              <div className='mt-2'>
+                <a href='/'>Forgotten Password</a>
+              </div>
+              <Button type='submit' className='mt-2'>Login</Button>
+              <div className='text-center'>
     <p>Don't Have Account? <a href='/workersignup'>Signup</a></p>
 </div>
-</div>
- <div className="col-6 text-center">
-            <img
-              src="/login.jpg"
-              alt="Login"
-              className="img-fluid w-100 h-100"
-              style={{ maxWidth: "400px" }}
-            />
-          </div>
-</div>
-      </div>
+            </Form>
+          </CardBody>
+          </Col>
+          <Col md={6}>
+          <CardImg src='/login.jpg' alt='Login Image' style={{ height: "100%", objectFit: "cover" }}></CardImg>
+          </Col>
+        </Row>
+      </Card>
     </div>
   )
 }
